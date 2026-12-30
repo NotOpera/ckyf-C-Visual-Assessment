@@ -48,7 +48,7 @@ class Shield : public Hero
 class Cleric : public Hero
 {
     public: 
-    Cleric();
+    Cleric() : Hero("cleric", "艾琳", 130, 4, 0) {}
 
     void Onturn(BattleContext& ctx) override;
 };
