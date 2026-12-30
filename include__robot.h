@@ -22,6 +22,17 @@ class Hero : public Unit {
 
 };
 
+
+//Warrior
+
+class Warrior : public Hero
+{
+    public: Warrior();
+};
+
+
+
+
 }  // namespace abyss
 
 #endif  // ROBOT_H_
