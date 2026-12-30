@@ -38,6 +38,8 @@ add_library ( legion_core STATIC
     src/stages.cpp
 )
 
+add_executable(legion src/main.cpp)
+
 
 if(TARGET legion)
   set_target_properties(legion PROPERTIES
