@@ -30,6 +30,14 @@ project(AbyssLegion LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(AbyssLegion LANGUAGE CXX)
 
+add_library ( legion_core STATIC
+    src/robot.cpp
+    src/enemy.cpp
+    src/army_manager.cpp
+    src/battle.cpp
+    src/stages.cpp
+)
+
 
 if(TARGET legion)
   set_target_properties(legion PROPERTIES
