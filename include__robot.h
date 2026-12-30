@@ -6,7 +6,21 @@
 
 namespace abyss {
 
-// 在这里声明你的三个我方单位类
+class Hero : public Unit {
+    
+    protected: int amor_;
+
+    public:
+
+    Hero(std::string id , std::string name, int hp, int attack,
+         int amor_);
+
+        bool isHero() const override;
+
+        int Takedamage(int damage) override;
+
+
+};
 
 }  // namespace abyss
 
