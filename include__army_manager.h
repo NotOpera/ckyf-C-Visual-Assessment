@@ -22,6 +22,7 @@ class ArmyManager
     public:
 
     void Add(std::shared_ptr<Unit> member);
+    Unit* Find(const std::string& name) const;
 };
 
 }  // namespace abyss
