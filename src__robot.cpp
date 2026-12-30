@@ -50,7 +50,33 @@ class Cleric : public Hero
     public: 
     Cleric() : Hero("cleric", "艾琳", 130, 4, 0) {}
 
-    void OnTurn(BattleContext& ctx) override;
+    void OnTurn(BattleContext& ctx) override
+    {
+        auto alives = ctx.AliveOf(true);
+
+        auto it = std::max_element
+        (
+            alives.begin() , alives.end() ,
+            [](const Unit* const a,const Unit* const b)
+            {
+                return 
+                  ( a->MaxHp() - a->Hp() )
+                               <
+                  ( b->MaxHp() - b->Hp() );
+            }
+
+        );
+
+        if (it != alives.end())
+        {
+            Unit *healen_one = *it;
+            if(healen_one->Hp() < healen_one->MaxHp())
+            {
+                healen_one->Heal(15);
+            }
+        }
+    }
+
 };
 
 
