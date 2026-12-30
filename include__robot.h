@@ -15,9 +15,9 @@ class Hero : public Unit {
     Hero(std::string id , std::string name, int hp, int attack,
          int amor_);
 
-        bool isHero() const override;
+        bool IsHero() const override;
 
-        int Takedamage(int damage) override;
+        int TakeDamage(int damage) override;
 
 
 };
@@ -44,7 +44,7 @@ class Cleric : public Hero
     public: 
     Cleric();
 
-    void Onturn(BattleContext& ctx) override;
+    void OnTurn(BattleContext& ctx) override;
 };
 
 }  // namespace abyss

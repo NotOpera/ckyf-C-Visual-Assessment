@@ -6,7 +6,19 @@
 
 namespace abyss {
 
-// 在这里声明你的敌人类型
+class Enemy : public Unit {
+    
+    protected: int amor_;
+
+    public:
+
+    Enemy(std::string id , std::string name, int hp, int attack,
+         int amor_);
+
+        bool IsHero() const override;
+
+        int Takedamage(int damage) override;
+};
 
 }  // namespace abyss
 
