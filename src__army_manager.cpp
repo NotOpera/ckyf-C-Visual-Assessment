@@ -2,6 +2,6 @@
 
 namespace abyss {
 
-// 在这里实现管理类
+void ArmyManager::Add(std::shared_ptr<Unit> member) {members.push_back(std::move(member));}
 
 }  // namespace abyss

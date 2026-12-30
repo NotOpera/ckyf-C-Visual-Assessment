@@ -12,6 +12,18 @@ namespace abyss {
 
 // 在这里声明你的管理类
 
+class ArmyManager
+{
+    private:
+
+    std::vector< std::shared_ptr<Unit>> members;
+
+
+    public:
+
+    void Add(std::shared_ptr<Unit> member);
+};
+
 }  // namespace abyss
 
 #endif  // ARMY_MANAGER_H_
