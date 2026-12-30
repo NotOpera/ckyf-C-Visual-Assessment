@@ -20,6 +20,18 @@ class Enemy : public Unit {
         int TakeDamage(int damage) override;
 };
 
+class Goblin : public Enemy
+{
+    public: 
+    explicit Goblin(std::string id);
+};
+
+class Archer : public Enemy
+{
+    public: 
+    explicit Archer(std::string id);
+};
+
 }  // namespace abyss
 
 #endif  // ENEMY_H_
