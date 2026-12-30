@@ -13,9 +13,17 @@ class Hero : public Unit {
          int amor_):
          Unit(id, name, hp, attack), amor_(amor_) {}
 
-        bool isHero() const override;
+        bool IsHero() const override
+        {
+            return true;
+        }
 
-        int TakeDamage(int damage) override;
+        int TakeDamage(int damage) override
+        {
+            
+            return std::max(0, damage - amor_);
+
+        }
 
 
 };

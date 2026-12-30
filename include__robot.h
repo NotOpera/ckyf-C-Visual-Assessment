@@ -15,7 +15,7 @@ class Hero : public Unit {
     Hero(std::string id , std::string name, int hp, int attack,
          int amor_);
 
-        bool isHero() const override;
+        bool IsHero() const override;
 
         int TakeDamage(int damage) override;
 
