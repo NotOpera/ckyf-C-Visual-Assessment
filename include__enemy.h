@@ -8,12 +8,12 @@ namespace abyss {
 
 class Enemy : public Unit {
     
-    protected: int amor_;
+    protected: double resist_;
 
     public:
 
     Enemy(std::string id , std::string name, int hp, int attack,
-         int amor_);
+         double resist_);
 
         bool IsHero() const override;
 
