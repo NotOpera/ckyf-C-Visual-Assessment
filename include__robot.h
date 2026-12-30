@@ -17,7 +17,7 @@ class Hero : public Unit {
 
         bool isHero() const override;
 
-        int Takedamage(int damage) override;
+        int TakeDamage(int damage) override;
 
 
 };
