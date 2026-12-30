@@ -40,7 +40,7 @@ class Warrior : public Hero
 
 class Shield : public Hero
 {
-    public: Shield();
+    public: Shield() : Hero("shield", "布莱恩", 180, 11, 4) {}
 };
 
 //Cleric
