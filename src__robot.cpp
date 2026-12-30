@@ -33,7 +33,7 @@ class Hero : public Unit {
 
 class Warrior : public Hero
 {
-    public: Warrior();
+    public: Warrior() : Hero("warrior", "卡尔文", 150, 24, 2) {}
 };
 
 //Shield
