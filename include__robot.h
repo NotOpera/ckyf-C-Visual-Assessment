@@ -30,7 +30,12 @@ class Warrior : public Hero
     public: Warrior();
 };
 
+//Shield
 
+class Shield : public Hero
+{
+    public: Shield();
+};
 
 
 }  // namespace abyss
