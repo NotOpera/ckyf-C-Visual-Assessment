@@ -40,6 +40,8 @@ add_library ( legion_core STATIC
 
 add_executable(legion src/main.cpp)
 
+target_include_directories( legion_core PUBLIC include )
+
 
 if(TARGET legion)
   set_target_properties(legion PROPERTIES
