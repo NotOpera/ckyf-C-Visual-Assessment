@@ -17,7 +17,7 @@ class Enemy : public Unit {
 
         bool IsHero() const override;
 
-        int Takedamage(int damage) override;
+        int TakeDamage(int damage) override;
 };
 
 }  // namespace abyss
