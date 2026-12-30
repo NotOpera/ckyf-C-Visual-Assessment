@@ -37,6 +37,15 @@ class Shield : public Hero
     public: Shield();
 };
 
+//Cleric
+
+class Cleric : public Hero
+{
+    public: 
+    Cleric();
+
+    void Onturn(BattleContext& ctx) override;
+};
 
 }  // namespace abyss
 
