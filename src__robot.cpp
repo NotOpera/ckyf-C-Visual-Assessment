@@ -20,8 +20,8 @@ class Hero : public Unit {
 
         int TakeDamage(int damage) override
         {
-            
-            return std::max(0, damage - amor_);
+
+            return Unit::TakeDamage(std::max(0, damage - amor_));
 
         }
 
