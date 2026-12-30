@@ -50,7 +50,7 @@ class Cleric : public Hero
     public: 
     Cleric() : Hero("cleric", "艾琳", 130, 4, 0) {}
 
-    void Onturn(BattleContext& ctx) override;
+    void OnTurn(BattleContext& ctx) override;
 };
 
 

@@ -44,7 +44,7 @@ class Cleric : public Hero
     public: 
     Cleric();
 
-    void Onturn(BattleContext& ctx) override;
+    void OnTurn(BattleContext& ctx) override;
 };
 
 }  // namespace abyss
