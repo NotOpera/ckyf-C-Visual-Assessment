@@ -27,6 +27,9 @@ cmake_minimum_required(VERSION 3.20)
 project(AbyssLegion LANGUAGES CXX)
 
 # >>> 在这里写 CMake 配置 <<<
+set(CMAKE_CXX_STANDARD 17)
+set(AbyssLegion LANGUAGE CXX)
+
 
 if(TARGET legion)
   set_target_properties(legion PROPERTIES
