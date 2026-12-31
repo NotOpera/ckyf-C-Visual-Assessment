@@ -11,7 +11,7 @@ void RunAllStages()
     
     StageMark(1 ,"腐化前哨");
     
-    CreateHeros(army);
+    CreateHeroes(army);
     
     CreateStage1(army);    
 }
