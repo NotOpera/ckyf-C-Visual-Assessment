@@ -55,4 +55,11 @@ Unit* ArmyManager::Find(const std::string& name) const
         if( isalive && isalive->Alive() && ishero == isalive->IsHero() ) return true;
         return false;
     };
+
+    void ArmyManager::Clear()
+    {
+        members.clear();
+    }
+
+
 }  // namespace abyss

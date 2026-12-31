@@ -26,6 +26,7 @@ class ArmyManager
     std::vector<Unit*> AliveOf(bool ishero) const;
     void RemoveDead();
     bool HasAlive(bool ishero) const;
+    void Clear();
 
 };
 
