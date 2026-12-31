@@ -22,7 +22,15 @@ void CreateHeroes(ArmyManager& army)
     Create ( army , std::make_shared<Cleric>()  );
 }
 
+void CreateStage1(ArmyManager& army)
+{
+    Create ( army, std::make_shared<Goblin>("gob1") );
+    Create ( army, std::make_shared<Goblin>("gob2") );
 
+    Create ( army, std::make_shared<Archer>("a1")   );
+    Create ( army, std::make_shared<Archer>("a2")   );
+    Create ( army, std::make_shared<Archer>("a3")   );
+}
 // 在这里实现三关的主循环
 
 }  // namespace abyss
