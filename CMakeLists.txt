@@ -28,7 +28,7 @@ project(AbyssLegion LANGUAGES CXX)
 
 # >>> 在这里写 CMake 配置 <<<
 set(CMAKE_CXX_STANDARD 17)
-set(AbyssLegion LANGUAGE CXX)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_library ( legion_core STATIC
     src/robot.cpp
@@ -41,7 +41,7 @@ add_library ( legion_core STATIC
 add_executable(legion src/main.cpp)
 
 target_include_directories( legion_core PUBLIC include )
-
+target_link_libraries(legion PRIVATE legion_core)
 
 if(TARGET legion)
   set_target_properties(legion PROPERTIES
