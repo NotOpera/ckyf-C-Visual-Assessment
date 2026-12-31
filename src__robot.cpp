@@ -8,12 +8,12 @@ namespace abyss {
          int amor_):
          Unit(id, name, hp, attack), amor_(amor_) {}
 
-       Hero::bool IsHero() const 
+       bool Hero::IsHero() const 
         {
             return true;
         }
 
-       Hero::int TakeDamage(int damage) 
+       int Hero::TakeDamage(int damage) 
         {
 
             return Unit::TakeDamage(std::max(0, damage - amor_));
