@@ -1,4 +1,9 @@
 #include "battle.h"
+#include "robot.h"
+#include "enemy"
+
+#include <memory>
+#include <utility>
 
 namespace abyss {
 
