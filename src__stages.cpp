@@ -5,6 +5,30 @@
 
 namespace abyss {
 
+    //这个经常用哈
+static void Create( ArmyManger& army , std::shared_ptr<Unit> unit)
+{
+    unit -> Announce();
+    army.Add( std::move(unit) );
+} 
+
+
+void CreateHeroes(ArmyManager& army)
+{
+    Create ( army , std::make_shared<Warrior>() );
+    Create ( army , std::make_shared<Shield>()  );
+    Create ( army , std::make_shared<Cleric>()  );
+}
+
+void CreateStage1(ArmyManager& army)
+{
+    Create ( army, std::make_shared<Goblin>("gob1") );
+    Create ( army, std::make_shared<Goblin>("gob2") );
+
+    Create ( army, std::make_shared<Archer>("a1")   );
+    Create ( army, std::make_shared<Archer>("a2")   );
+    Create ( army, std::make_shared<Archer>("a3")   );
+}
 // 在这里定义三关的配置
 
 }  // namespace abyss
