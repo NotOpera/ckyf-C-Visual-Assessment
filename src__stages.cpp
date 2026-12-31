@@ -14,7 +14,7 @@
 namespace abyss {
 
     //这个经常用哈
-static void Create( ArmyManger& army , std::shared_ptr<Unit> unit)
+static void Create( ArmyManager& army , std::shared_ptr<Unit> unit)
 {
     unit -> Announce();
     army.Add( std::move(unit) );
