@@ -25,6 +25,8 @@ class ArmyManager
     Unit* Find(const std::string& name) const;
     std::vector<Unit*> AliveOf(bool ishero) const;
     void RemoveDead();
+    bool HasAlive(bool ishero) const;
+
 };
 
 }  // namespace abyss

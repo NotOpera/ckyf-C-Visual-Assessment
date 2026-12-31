@@ -42,11 +42,17 @@ Unit* ArmyManager::Find(const std::string& name) const
             members.begin() , members.end() ,
             [](const std::shared_ptr<Unit> &ashen_one)
             {
-                return !( ashen_one-> Alive() ) || !ashen_one ;
+                return  !ashen_one|| !( ashen_one-> Alive() ) ;
             }
         );
 
         members.erase( kill_list , members.end() );
     }
 
+    bool ArmyManager::HasAlive(bool ishero) const
+    {
+        for ( const auto& isalive : members )
+        if( isalive && isalive->Alive() && ishero == isalive->IsHero() ) return true;
+        return false;
+    };
 }  // namespace abyss
