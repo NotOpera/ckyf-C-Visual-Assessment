@@ -23,6 +23,7 @@ class ArmyManager
 
     void Add(std::shared_ptr<Unit> member);
     Unit* Find(const std::string& name) const;
+    std::vector<Unit*> AliveOf(bool ishero) const;
 };
 
 }  // namespace abyss

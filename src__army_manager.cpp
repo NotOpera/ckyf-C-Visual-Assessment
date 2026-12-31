@@ -16,9 +16,23 @@ Unit* ArmyManager::Find(const std::string& name) const
         }
     );
 
-    if( target != members.end() ) return target->get;
+    if( target != members.end() ) return target->get();
 
     return nullptr;
 }
+
+    std::vector<Unit*> ArmyManager::AliveOf(bool ishero) const
+    {
+        
+        std::vector<Unit*> livers;
+
+        for(const auto& member : members) 
+        {
+            if( member && member->Alive() && member->IsHero() == ishero ) livers.push_back( member.get() );
+        }
+
+        return livers;
+
+    }
 
 }  // namespace abyss
