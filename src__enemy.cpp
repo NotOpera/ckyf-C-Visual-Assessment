@@ -147,4 +147,7 @@ namespace abyss {
 
     }
 
+    DarkSoul::DarkSoul(std::string id) : Enemy(std::move(id) , "灵魂" , 90 , 28 , 0.3 )
+    {}
+
 }  // namespace abyss
