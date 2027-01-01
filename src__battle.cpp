@@ -49,6 +49,7 @@ class BattleField : public BattleContext
         SpawnEnemyUnit(std::move(enemy));
     }
     
+    void Petrify(const std::string& Unit_id , int turns) override{};
 }
 
 // 在这里实现三关的主循环
