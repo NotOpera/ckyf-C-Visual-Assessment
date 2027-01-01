@@ -1,6 +1,7 @@
 #include "enemy.h"
 #include <cmath>
 #include <utility>
+#include <algorithm>
 namespace abyss {
 
 
@@ -36,7 +37,7 @@ namespace abyss {
 
     Mage::Mage(std::string id) : Enemy(std::move(id) ,"深渊法师" , 130 , 15 , 0.0 ){}
 
-        void Mage::OnTurn(BattleContext& ctx) 
+    void Mage::OnTurn(BattleContext& ctx) 
     {
         auto alives = ctx.AliveOf(true);
 
@@ -60,6 +61,35 @@ namespace abyss {
             {
                 healen_one->Heal(14);
             }
+        }
+
+        ++mage_turn;
+        
+        if( mage_turn % 3 == 0 )
+        {
+            auto enemies = ctx.AliveOf(false);
+
+
+                //count the 骷髅们
+                auto count = std::count_if
+                (
+                    enemies.begin() , enemies.end() ,
+                    [](const Unit* enemy)
+                    {
+                        return dynamic_cast<const Skeleton*>(enemy) != nullptr;
+                    }
+                );
+
+            
+            if( count<5 )
+            {
+                std::string id = "sk" + std::to_string<std::string>(++bone_timer);
+
+                auto bone = make_shared<Skeleton>(id);
+
+                ctx.SpawnEnemyUnit( std::move(bone) );
+            }
+                    
         }
     }
 

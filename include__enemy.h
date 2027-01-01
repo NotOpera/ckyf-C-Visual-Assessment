@@ -43,13 +43,13 @@ class BoneGuard : public Enemy
 {
     public:
     explicit BoneGuard(std::string id);
-}
+};
 
 class Skeleton : public Enemy
 {
     public:
     explicit Skeleton(std::string id);
-}
+};
 
 class Mage : public Enemy
 {
