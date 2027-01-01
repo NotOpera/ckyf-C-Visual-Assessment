@@ -23,7 +23,7 @@ class BattleField : public BattleContext
 {
     private:
     ArmyManager& army_;
-    std::unordered_map< std::string , unsigned int > petrify_man;
+    std::unordered_map< std::string , int > petrify_man;
 
 
     public:
@@ -60,6 +60,14 @@ class BattleField : public BattleContext
         auto target = petrify_man.find( id );
 
         return (target != petrify_man.end() ) && target->second > 0;
+    }
+    
+    void Petrify_Timer()
+    {
+        for ( auto &[ id , turns ] : petrify_man)
+        {
+            if(turns > 0) turns--;
+        }
     }
 };
 
