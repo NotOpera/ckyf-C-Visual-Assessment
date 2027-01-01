@@ -14,6 +14,8 @@ namespace abyss {
             return false;
         }
 
+    int Enemy::Power() const override;
+
     int Enemy::TakeDamage(int damage)
         {
             int hurt = static_cast<int> ( std::round ( damage * (1.0-resist_) ) );

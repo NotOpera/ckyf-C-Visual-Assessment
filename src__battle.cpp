@@ -13,7 +13,9 @@ void RunAllStages()
     
     CreateHeroes(army);
     
-    CreateStage1(army);    
+    CreateStage1(army); 
+    
+    
 }
 
 }  // namespace abyss
