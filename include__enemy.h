@@ -22,6 +22,8 @@ class Enemy : public Unit {
         int TakeDamage(int damage) override;
 };
 
+
+//stage1
 class Goblin : public Enemy
 {
     public: 
@@ -33,6 +35,37 @@ class Archer : public Enemy
     public: 
     explicit Archer(std::string id);
 };
+
+
+//stage2
+
+class BoneGuard : public Enemy
+{
+    public:
+    explicit BoneGuard(std::string id);
+}
+
+class Skeleton : public Enemy
+{
+    public:
+    explicit Skeleton(std::string id);
+}
+
+class Mage : public Enemy
+{
+    private:
+
+    int mage_turn = 0 ;
+    int bone_timer= 0 ;
+
+
+    public:
+    explicit Mage(std::string id);
+
+    void OnTurn(BattleContext& ctx) override;
+
+};
+
 
 }  // namespace abyss
 
