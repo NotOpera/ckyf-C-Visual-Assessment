@@ -150,7 +150,7 @@ void HeroTurn( ArmyManager& ashens , BattleField& shrine , bool bless_quality)
             {
                 dragen->SummonSoul(shrine);
 
-                if(bless_quality && dragen->HasSummoned() && !shrine.IsBlessed()) shrine.Bless();
+                if(bless_quality && dragen->HasSummonSoul() && !shrine.IsBlessed()) shrine.Bless();
             }
         }
 }
@@ -167,7 +167,7 @@ void EnemyTurn( ArmyManager& beast ,BattleField& yharanm)
 
         if(auto dragen = dynamic_cast<Dragen* >(enemy))
         {
-            if(dragen->HasSummoned()) continue;
+            if(dragen->HasSummonSoul()) continue;
         }
 
         auto target = beast.Find("shield");
