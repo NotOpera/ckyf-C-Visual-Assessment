@@ -46,6 +46,16 @@ void CreateStage2(ArmyManager& army)
 
     Create ( army, std::make_shared<BoneGuard>("sg2") );
 }
+
+void CreateStage3(ArmyManager& army)
+{
+    Create ( army, std::make_shared<Cleric>()         );
+    Create ( army, std::make_shared<Warrior>()        );
+    Create ( army, std::make_shared<Shield>()         );
+    Create ( army, std::make_shared<Dragen>("dragon") );
+}
+
+
 // 在这里定义三关的配置
 
 

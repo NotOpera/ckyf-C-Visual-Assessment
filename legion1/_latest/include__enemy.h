@@ -66,6 +66,33 @@ class Mage : public Enemy
 
 };
 
+//stage 3
+class Dragen : public Enemy
+{
+    private :
+    int dragen_round = 0;
+    int power_ = 32;
+    bool darksoul = false;
+
+    public :
+    void SummonSoul(BattleContext& ctx);
+
+    bool HasSummonSoul() const;
+
+    explicit Dragen(std::string id);
+
+    int Power() const override;
+
+    void StartRound(BattleContext& ctx);
+};
+
+class DarkSoul : public Enemy
+{
+    public:
+    explicit DarkSoul(std::string id);
+    void OnTurn (BattleContext& ctx) override;
+};
+
 
 }  // namespace abyss
 

@@ -3,8 +3,10 @@
 #include "enemy.h"
 #include "report.h"
 #include <unordered_map>
+#include <algorithm>
 
 namespace abyss {
+
 
 static void AttackPerformer
 (const Unit& good_hunter , Unit& beast)
@@ -23,11 +25,40 @@ static void AttackPerformer
 class BattleField : public BattleContext
 {
     private:
+    bool blessing = false;
     ArmyManager& army_;
     std::unordered_map< std::string , int > petrify_man;
 
 
     public:
+
+    void Cleanse(const std::string& id)
+    {
+    petrify_man.erase(id);
+    }
+
+
+    void Bless()
+    {
+        blessing = true;
+    }
+
+    bool IsBlessed() const
+    {
+        return blessing;
+    }
+
+    void BlessHeal()
+    {
+        if ( !blessing ) return ;
+
+        auto heroes = army_.AliveOf(true);
+
+        for(auto& member : heroes)
+        {
+            member->Heal(12);
+        }
+    }
 
     explicit BattleField(ArmyManager& army) : army_(army){} 
 
@@ -73,7 +104,7 @@ class BattleField : public BattleContext
 };
 
 //Hero出击
-void HeroTurn( ArmyManager& ashens , BattleField& shrine)
+void HeroTurn( ArmyManager& ashens , BattleField& shrine , bool bless_quality)
 {
         auto ash_alive = ashens.AliveOf(true);
         
@@ -82,20 +113,45 @@ void HeroTurn( ArmyManager& ashens , BattleField& shrine)
         {
             if( !hero->Alive() || shrine.IsPetrified( hero->Id() ) ) continue;
 
+            
             if (hero -> Id() == "cleric" )
             {
-
-                
-                    hero->OnTurn(shrine);
+                //解除石化逻辑
+                auto target = std::find_if
+                (
+                    ash_alive.begin() , ash_alive.end() , 
+                    [&shrine] (const Unit* unit)
+                    {
+                        return shrine.IsPetrified(unit->Id());
+                    }
+                );
+                if( target != ash_alive.end() )
+                {
+                    shrine.Cleanse( (*target)->Id() );
                     continue;
+                }
+
                 
 
+                //治疗逻辑
+                hero->OnTurn(shrine);
+                continue;
+                
             }
             auto hollow_alive = ashens.AliveOf(false);
 
             if(hollow_alive.empty()) break;
 
             AttackPerformer(*hero , *hollow_alive.front() );
+
+            Unit* target = hollow_alive.front();
+
+            if(auto dragen = dynamic_cast<Dragen*>(target))
+            {
+                dragen->SummonSoul(shrine);
+
+                if(bless_quality && dragen->HasSummonSoul() && !shrine.IsBlessed()) shrine.Bless();
+            }
         }
 }
 
@@ -108,6 +164,11 @@ void EnemyTurn( ArmyManager& beast ,BattleField& yharanm)
      for(auto enemy : beast_alive)
      {
         if( !enemy->Alive() ) continue;
+
+        if(auto dragen = dynamic_cast<Dragen* >(enemy))
+        {
+            if(dragen->HasSummonSoul()) continue;
+        }
 
         auto target = beast.Find("shield");
 
@@ -124,30 +185,38 @@ void EnemyTurn( ArmyManager& beast ,BattleField& yharanm)
      }
 }
 
+
 //负责循环(true为Hero,false为Enemy)
-static bool RunBattle(ArmyManager& army)
+static bool RunBattle(ArmyManager& army , bool bless_quality = false )
 {
     BattleField shrine(army);
 
     while(army.HasAlive(true) && army.HasAlive(false))
     {
+        shrine.BlessHeal();                                                         //祝福回血
 
-        HeroTurn( army , shrine );
+        for(Unit* enemy : army.AliveOf(false))
+        {
+            if(auto dragen = dynamic_cast<Dragen*>(enemy)) dragen->StartRound(shrine);
+        }                                                                           //判断是否可以变
 
-        if(army.HasAlive(false)) EnemyTurn( army , shrine );
+        HeroTurn( army , shrine ,bless_quality );                                                  //英雄行动亘古不变
+
+        if(army.HasAlive(false)) EnemyTurn( army , shrine );                        //敌人回合亘古不变
 
         if (army.HasAlive(true))
         {
             for(Unit* enemy : army.AliveOf(false))
             {
-                enemy->OnTurn(shrine);
+                if(dynamic_cast<DarkSoul*>(enemy)  && shrine.IsBlessed()) continue; //用于跳过腐蚀
+                enemy->OnTurn(shrine);                                              //腐蚀在这里
             }
 
         }
 
-        shrine.Petrify_Timer();
+        shrine.Petrify_Timer();                                                     //石化倒计时
 
-        army.RemoveDead();
+        army.RemoveDead();                                                          //抛尸
 
     }
 
@@ -169,14 +238,14 @@ void RunAllStages()
     
     CreateStage1(army); 
 
-    if(!RunBattle(army))
+    if(!RunBattle(army,false))
     {
         std::cout<<"LOSE\n";
         return;
     }
 
     army.Clear();
-    
+
     //stage2
     StageMark(2 , "深渊召唤" );
 
@@ -184,12 +253,27 @@ void RunAllStages()
 
     CreateStage2(army);
 
-    if(!RunBattle(army))
+    if(!RunBattle(army,false))
     {
         std::cout<<"LOSE\n";
         return;
     }
-    
+
+    army.Clear();
+
+    //stage3
+    StageMark(3,"深渊巨龙");
+
+    CreateStage3(army);
+
+    if(!RunBattle(army,true))
+    {
+        std::cout<<"LOSE\n";
+        return;
+    }
+
+    std::cout<<"WIN\n";
+    return;
 }
 
 }  // namespace abyss
