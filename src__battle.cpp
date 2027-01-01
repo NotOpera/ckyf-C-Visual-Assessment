@@ -132,6 +132,11 @@ static bool RunBattle(ArmyManager& army)
     while(army.HasAlive(true) && army.HasAlive(false))
     {
 
+        for(Unit* enemy : army.AliveOf(false))
+        {
+            if(auto dragen = dynamic_cast<Dragen*>(enemy)) dragen->StartRound(shrine);
+        }
+
         HeroTurn( army , shrine );
 
         if(army.HasAlive(false)) EnemyTurn( army , shrine );
@@ -191,6 +196,14 @@ void RunAllStages()
     }
 
     army.Clear();
+
+    CreateHeroes(army);
+
+    if(!RunBattle(army))
+    {
+        std::cout<<"LOSE\n";
+        return;
+    }
 
     //stage3
     
