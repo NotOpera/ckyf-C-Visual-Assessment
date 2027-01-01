@@ -71,6 +71,23 @@ class BattleField : public BattleContext
     }
 };
 
+void HeroTurn( ArmyManager& ashens , BattleField& shrine)
+{
+        auto ash_alive = ashens.AliveOf(true);
+        
+
+        for(Unit* hero : ash_alive )
+        {
+            if( !hero->Alive() || shrine.IsPetrified( hero->Id() ) ) continue;
+
+            auto hollow_alive = ashens.AliveOf(false);
+
+            if(hollow_alive.empty()) break;
+
+            AttackPerformer(*hero , *hollow_alive.front() );
+        }
+}
+
 // 在这里实现三关的主循环
 void RunAllStages()
 {
@@ -82,15 +99,6 @@ void RunAllStages()
     
     CreateStage1(army); 
 
-    Unit* warrior = army.Find("warrior");
-    Unit* goblin = army.Find("gob1");
-
-    if(goblin && warrior)  
-    {
-    AttakPerformer( *warrior , *goblin );
-    AttakPerformer( *warrior , *goblin );
-    AttakPerformer( *warrior , *goblin );
-    }
     
 }
 
