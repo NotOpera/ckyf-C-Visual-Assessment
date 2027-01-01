@@ -37,6 +37,17 @@ void CreateStage1(ArmyManager& army)
     Create ( army, std::make_shared<Archer>("a2")   );
     Create ( army, std::make_shared<Archer>("a3")   );
 }
+
+void CreateStage2(ArmyManager& army)
+{
+    Create ( army, std::make_shared<Mage>("mage")     );
+
+    Create ( army, std::make_shared<BoneGuard>("sg1") );
+
+    Create ( army, std::make_shared<BoneGuard>("sg2") );
+}
 // 在这里定义三关的配置
+
+
 
 }  // namespace abyss

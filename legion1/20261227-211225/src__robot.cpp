@@ -13,7 +13,10 @@ namespace abyss {
             return true;
         }
 
-        int Hero::Power() const override;
+        int Hero::Power() const
+        {
+            return Unit::Power();
+        }
 
        int Hero::TakeDamage(int damage) 
         {

@@ -136,6 +136,15 @@ static bool RunBattle(ArmyManager& army)
 
         if(army.HasAlive(false)) EnemyTurn( army , shrine );
 
+        if (army.HasAlive(true))
+        {
+            for(Unit* enemy : army.AliveOf(false))
+            {
+                enemy->OnTurn(shrine);
+            }
+
+        }
+
         shrine.Petrify_Timer();
 
         army.RemoveDead();
@@ -166,6 +175,20 @@ void RunAllStages()
         return;
     }
 
+    army.Clear();
+    
+    //stage2
+    StageMark(2 , "深渊召唤" );
+
+    CreateHeroes(army);
+
+    CreateStage2(army);
+
+    if(!RunBattle(army))
+    {
+        std::cout<<"LOSE\n";
+        return;
+    }
     
 }
 
