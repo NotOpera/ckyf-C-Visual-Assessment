@@ -82,6 +82,12 @@ class Dragen : public Enemy
     void StartRound(BattleContext& ctx);
 };
 
+class DarkSoul : public Enemy
+{
+    public:
+    explicit DarkSoul(std::string id);
+};
+
 
 }  // namespace abyss
 
