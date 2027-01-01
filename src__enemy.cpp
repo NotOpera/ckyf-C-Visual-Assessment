@@ -83,7 +83,7 @@ namespace abyss {
             
             if( count<5 )
             {
-                std::string id = "sk" + std::to_string(++bone_timer);
+                std::string id = "skel" + std::to_string(++bone_timer);
 
                 auto bone = std::make_shared<Skeleton>(id);
 
