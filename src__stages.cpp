@@ -51,6 +51,8 @@ void CreateStage3(ArmyManager& army)
 {
     Create ( army, std::make_shared<Dragen>("dragen") );
 }
+
+
 // 在这里定义三关的配置
 
 

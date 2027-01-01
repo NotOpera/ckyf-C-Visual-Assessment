@@ -183,35 +183,36 @@ void EnemyTurn( ArmyManager& beast ,BattleField& yharanm)
 
 
 //负责循环(true为Hero,false为Enemy)
-static bool RunBattle(ArmyManager& army)
+static bool RunBattle(ArmyManager& army , bool bless_quality = false )
 {
     BattleField shrine(army);
 
     while(army.HasAlive(true) && army.HasAlive(false))
     {
-        shrine.BlessHeal();
+        shrine.BlessHeal();                                                         //祝福回血
+
         for(Unit* enemy : army.AliveOf(false))
         {
             if(auto dragen = dynamic_cast<Dragen*>(enemy)) dragen->StartRound(shrine);
-        }
+        }//判断是否可以变
 
-        HeroTurn( army , shrine );
+        HeroTurn( army , shrine );                                                  //英雄行动亘古不变
 
-        if(army.HasAlive(false)) EnemyTurn( army , shrine );
+        if(army.HasAlive(false)) EnemyTurn( army , shrine );                        //敌人回合亘古不变
 
         if (army.HasAlive(true))
         {
             for(Unit* enemy : army.AliveOf(false))
             {
                 if(dynamic_cast<DarkSoul*>(enemy)  && shrine.IsBlessed()) continue; //用于跳过腐蚀
-                enemy->OnTurn(shrine); //腐蚀在这里
+                enemy->OnTurn(shrine);                                              //腐蚀在这里
             }
 
         }
 
-        shrine.Petrify_Timer();
+        shrine.Petrify_Timer();                                                     //石化倒计时
 
-        army.RemoveDead();
+        army.RemoveDead();                                                          //抛尸
 
     }
 
@@ -233,7 +234,7 @@ void RunAllStages()
     
     CreateStage1(army); 
 
-    if(!RunBattle(army))
+    if(!RunBattle(army,false))
     {
         std::cout<<"LOSE\n";
         return;
@@ -248,7 +249,7 @@ void RunAllStages()
 
     CreateStage2(army);
 
-    if(!RunBattle(army))
+    if(!RunBattle(army,false))
     {
         std::cout<<"LOSE\n";
         return;
