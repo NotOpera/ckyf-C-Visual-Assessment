@@ -6,7 +6,7 @@
 
 namespace abyss {
 
-static void AttakPerformer
+static void AttackPerformer
 (const Unit& good_hunter , Unit& beast)
 {
     if ( !good_hunter.Alive() || !beast.Alive() ) return ;
