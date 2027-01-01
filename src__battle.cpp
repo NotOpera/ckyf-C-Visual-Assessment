@@ -89,20 +89,10 @@ void HeroTurn( ArmyManager& ashens , BattleField& shrine)
             if (hero -> Id() == "cleric" )
             {
 
-                bool hurted = std::any_of
-                (
-                    ash_alive.begin() , ash_alive.end() ,
-                    [](const Unit* unit)
-                    {
-                        return unit->Alive() && (unit->Hp() < unit-> MaxHp());
-                    }
-                );
-
-                if( hurted )
-                {
+                
                     hero->OnTurn(shrine);
                     continue;
-                }
+                
 
             }
 
