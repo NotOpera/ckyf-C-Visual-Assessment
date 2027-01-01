@@ -75,7 +75,7 @@ class Dragen : public Enemy
     bool darksoul = false;
 
     public :
-    explicit Dargen(std::string id);
+    explicit Dragen(std::string id);
 
     int Power() const override;
 
