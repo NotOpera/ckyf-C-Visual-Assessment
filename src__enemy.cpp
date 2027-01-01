@@ -129,6 +129,22 @@ namespace abyss {
             break;
         }
 
+        auto killer_alives = ctx.AliveOf(true);
+        
+        auto target = std::max_element
+        (
+            killer_alives.begin() , killer_alives.end , 
+            [](const Unit* a, const Unit* b)
+            {
+                return a->Hp() < b->Hp();
+            }
+        );
+        if (target != killer_alives.end())
+        {
+            ctx.Perify( (*target)->Id() , 2);
+        }
+        
+
     }
 
 }  // namespace abyss
