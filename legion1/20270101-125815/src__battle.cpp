@@ -1,0 +1,183 @@
+#include "battle.h"
+#include "enemy.h"
+#include "stages.h"
+#include "report.h"
+#include <unordered_map>
+
+namespace abyss {
+
+static void AttakPerformer
+(const Unit& good_hunter , Unit& beast)
+{
+    if ( !good_hunter.Alive() || !beast.Alive() ) return ;
+
+    int damage = good_hunter.Power();
+    int true_damage = beast.TakeDamage(damage);
+
+    Attack ( good_hunter.Id() , beast.Id() , true_damage );
+
+    if( !beast.Alive() ) Die( beast.Id() );
+
+} 
+
+class BattleField : public BattleContext
+{
+    private:
+    ArmyManager& army_;
+    std::unordered_map< std::string , int > petrify_man;
+
+
+    public:
+
+    explicit BattleField(ArmyManager& army) : army_(army){} 
+
+    std::vector<Unit*> AliveOf(bool hero_side) override
+    {
+        return army_.AliveOf(hero_side);
+    }
+
+    void SpawnEnemyUnit( std::shared_ptr<Unit> unit) override
+    {
+        if(!unit) return ;
+
+        unit->Announce();
+
+        army_.Add(std::move(unit));
+    }
+
+    void SpawnEnemy(const std::string& id , const std::string& name ,int hp,int atk) override
+    {
+        auto enemy = std::make_shared<Enemy>( id , name , hp , atk , 0.0 );
+        SpawnEnemyUnit(std::move(enemy));
+    }
+    
+    void Petrify(const std::string& Unit_id , int turns) override
+    {
+        petrify_man[Unit_id]= turns ;
+    }
+
+    bool IsPetrified(const std::string& id) const
+    {
+        auto target = petrify_man.find( id );
+
+        return (target != petrify_man.end() ) && target->second > 0;
+    }
+    
+    void Petrify_Timer()
+    {
+        for ( auto &[ id , turns ] : petrify_man)
+        {
+            if(turns > 0) turns--;
+        }
+    }
+};
+
+//Hero出击
+void HeroTurn( ArmyManager& ashens , BattleField& shrine)
+{
+        auto ash_alive = ashens.AliveOf(true);
+        
+
+        for(Unit* hero : ash_alive )
+        {
+            if( !hero->Alive() || shrine.IsPetrified( hero->Id() ) ) continue;
+
+            auto hollow_alive = ashens.AliveOf(false);
+
+            if(hollow_alive.empty()) break;
+
+            if (hero -> Id() == "cleric" )
+            {
+
+                bool hurted = std::any_of
+                (
+                    ash_alive.begin() , ash_alive.end() ,
+                    [](const Unit* unit)
+                    {
+                        return unit->Alive() && (unit->Hp() < unit-> MaxHp());
+                    }
+                );
+
+                if( hurted )
+                {
+                    hero->OnTurn(shrine);
+                    continue;
+                }
+
+            }
+
+            AttackPerformer(*hero , *hollow_alive.front() );
+        }
+}
+
+
+//Enemy出击
+void EnemyTurn( ArmyManager& beast ,BattleField& yharanm)
+{
+     auto beast_alive = beast.AliveOf(false);
+
+     for(auto enemy : beast_alive)
+     {
+        if( !enemy->Alive() ) continue;
+
+        auto target = beast.Find("shield");
+
+        if(target && target->Alive())
+        {
+            AttackPerformer( *enemy , *target);
+            continue;
+        }
+        auto hunter = beast.AliveOf(true);
+
+        if(hunter.empty()) break;
+
+        AttackPerformer (*enemy , *hunter.front() );
+     }
+}
+
+//负责循环(true为Hero,false为Enemy)
+static bool RunBattle(ArmyManager& army)
+{
+    BattleField shrine(army);
+
+    while(army.HasAlive(true) && army.HasAlive(false))
+    {
+
+        HeroTurn( army , shrine );
+
+        if(army.HasAlive(false)) EnemyTurn( army , shrine );
+
+        shrine.Petrify_Timer();
+
+        shrine.RemoveDead();
+
+    }
+
+
+    return army.HasAlive(true);
+}
+
+// 在这里实现三关的主循环
+void RunAllStages()
+{
+    ArmyManager army;
+
+    
+
+    //stage1
+    StageMark(1 ,"腐化前哨");
+    
+    CreateHeroes(army);
+    
+    CreateStage1(army); 
+
+    if(!RunBattle(army))
+    {
+        std::cout<<"LOSE\n";
+        return;
+    }
+
+    
+}
+
+}  // namespace abyss

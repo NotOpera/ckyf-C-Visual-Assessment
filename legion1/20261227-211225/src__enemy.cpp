@@ -14,9 +14,14 @@ namespace abyss {
             return false;
         }
 
+    int Enemy::Power() const 
+    {
+        return Unit::Power();
+    }
+
     int Enemy::TakeDamage(int damage)
         {
-            int hurt = static_cast<int> ( std::round ( damage * (1.0-resist_) ) );
+            int hurt = static_cast<int> ( std::floor ( damage * (1.0-resist_) ) );
 
             return Unit::TakeDamage(hurt);
         }
