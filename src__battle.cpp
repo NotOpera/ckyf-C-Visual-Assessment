@@ -175,6 +175,8 @@ void RunAllStages()
         return;
     }
 
+    army.Clear();
+    
     //stage2
     StageMark(2 , "深渊召唤" );
 
