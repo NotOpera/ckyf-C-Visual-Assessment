@@ -118,6 +118,13 @@ void HeroTurn( ArmyManager& ashens , BattleField& shrine)
             if(hollow_alive.empty()) break;
 
             AttackPerformer(*hero , *hollow_alive.front() );
+
+            Unit* target = hollow_alive.front();
+
+            if(auto dragon dynamic_cast<Dragen*>(target))
+            {
+                dragen->SummonSoul(shrine);
+            }
         }
 }
 

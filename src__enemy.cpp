@@ -163,4 +163,11 @@ namespace abyss {
         ctx.SpawnEnemyUnit(std::move(soul));
     }
 
+    bool HasSummonSoul() const
+    {
+        return darksoul;
+    }
+
+    
+
 }  // namespace abyss
