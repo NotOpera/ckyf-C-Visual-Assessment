@@ -1,6 +1,7 @@
 #include "battle.h"
 #include "stages.h"
 #include "report.h"
+#include <unordered_map>
 
 namespace abyss {
 
@@ -22,12 +23,12 @@ class BattleField : public BattleContext
 {
     private:
     ArmyManager& army_;
-
+    std::unordered_map< std::string , unsigned int > petrify_man;
 
 
     public:
 
-    explicit BattleField(ArmyManaher& army) : army_(army){} 
+    explicit BattleField(ArmyManager& army) : army_(army){} 
 
     std::vector<Unit*> AliveOf(bool hero_side) override
     {
@@ -49,8 +50,18 @@ class BattleField : public BattleContext
         SpawnEnemyUnit(std::move(enemy));
     }
     
-    void Petrify(const std::string& Unit_id , int turns) override{};
-}
+    void Petrify(const std::string& Unit_id , int turns) override
+    {
+        petrify_man[Unit_id]= turns ;
+    }
+
+    bool IsPetrified(const std::string& id) const
+    {
+        auto target = petrify_man.find( id );
+
+        return (target != petrify_man.end() ) && target->second > 0;
+    }
+};
 
 // 在这里实现三关的主循环
 void RunAllStages()
