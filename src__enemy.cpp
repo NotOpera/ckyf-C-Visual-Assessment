@@ -83,9 +83,9 @@ namespace abyss {
             
             if( count<5 )
             {
-                std::string id = "sk" + std::to_string<std::string>(++bone_timer);
+                std::string id = "sk" + std::to_string(++bone_timer);
 
-                auto bone = make_shared<Skeleton>(id);
+                auto bone = std::make_shared<Skeleton>(id);
 
                 ctx.SpawnEnemyUnit( std::move(bone) );
             }
