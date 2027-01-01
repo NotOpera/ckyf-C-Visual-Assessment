@@ -77,7 +77,7 @@ class Dragen : public Enemy
     public :
     void SummonSoul(BattleContext& ctx);
 
-    bool HasSummoned() const;
+    bool HasSummonSoul() const;
 
     explicit Dragen(std::string id);
 
