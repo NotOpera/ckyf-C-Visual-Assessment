@@ -203,7 +203,8 @@ static bool RunBattle(ArmyManager& army)
         {
             for(Unit* enemy : army.AliveOf(false))
             {
-                enemy->OnTurn(shrine);
+                if(dynamic_cast<DarkSoul*>(enemy)  && shrine.IsBlessed()) continue; //用于跳过腐蚀
+                enemy->OnTurn(shrine); //腐蚀在这里
             }
 
         }
