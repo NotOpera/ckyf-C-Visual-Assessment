@@ -259,14 +259,6 @@ void RunAllStages()
 
     army.Clear();
 
-    CreateHeroes(army);
-
-    if(!RunBattle(army,false))
-    {
-        std::cout<<"LOSE\n";
-        return;
-    }
-
     //stage3
     StageMark(3,"深渊巨龙");
 
