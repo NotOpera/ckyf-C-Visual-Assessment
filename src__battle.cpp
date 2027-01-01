@@ -138,6 +138,11 @@ void EnemyTurn( ArmyManager& beast ,BattleField& yharanm)
      {
         if( !enemy->Alive() ) continue;
 
+        if(auto dragen = dynamic_cast<Dragen* >(enemy))
+        {
+            if(dragen->HasSummoned()) continue;
+        }
+
         auto target = beast.Find("shield");
 
         if(target && target->Alive())
