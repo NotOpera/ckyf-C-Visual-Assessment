@@ -138,7 +138,7 @@ static bool RunBattle(ArmyManager& army)
 
         if (army.HasAlive(true))
         {
-            for(Unit* enemy : army>aliveOf(false))
+            for(Unit* enemy : army.AliveOf(false))
             {
                 enemy->OnTurn(shrine);
             }
