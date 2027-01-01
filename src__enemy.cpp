@@ -30,4 +30,10 @@ namespace abyss {
 
     Archer::Archer(std::string id) : Enemy(std::move(id) ,"骷髅弓箭手" , 40 , 12 , 0.0 ){}
 
+    BoneGuard::BoneGuard(std::string id) : Enemy(std::move(id) ,"骸骨卫士" , 75 , 18 , 0.3 ){}
+
+    Skeleton::Skeleton(std::string id) : Enemy(std::move(id) ,"召唤骷髅" , 35 , 11 , 0.0 ){}
+
+    Mage::Mage(std::string id) : Enemy(std::move(id) ,"深渊法师" , 130 , 15 , 0.0 ){}
+
 }  // namespace abyss
