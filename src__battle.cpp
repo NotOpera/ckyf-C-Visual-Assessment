@@ -182,7 +182,11 @@ void RunAllStages()
 
     CreateStage2(army);
 
-    if()
+    if(!RunBattle(army))
+    {
+        std::cout<<"LOSE\n";
+        return;
+    }
     
 }
 
