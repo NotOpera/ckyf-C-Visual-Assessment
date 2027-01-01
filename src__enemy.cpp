@@ -14,7 +14,7 @@ namespace abyss {
             return false;
         }
 
-    int Enemy::Power() const override
+    int Enemy::Power() const 
     {
         return Unit::Power();
     }
