@@ -75,6 +75,10 @@ class Dragen : public Enemy
     bool darksoul = false;
 
     public :
+    void SummonSoul(BattleContext& ctx);
+
+    bool HasSummoned() const;
+
     explicit Dragen(std::string id);
 
     int Power() const override;
