@@ -124,6 +124,11 @@ void EnemyTurn( ArmyManager& beast ,BattleField& yharanm)
      }
 }
 
+void Cleanse(const std::string& id)
+{
+    petrify_man.erase(id);
+}
+
 //负责循环(true为Hero,false为Enemy)
 static bool RunBattle(ArmyManager& army)
 {
