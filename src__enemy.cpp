@@ -1,4 +1,5 @@
 #include "enemy.h"
+#include "report.h"
 #include <cmath>
 #include <utility>
 #include <algorithm>
@@ -168,6 +169,17 @@ namespace abyss {
         return darksoul;
     }
 
-    
+    void DarkSoul::OnTurn(BattleContext& ctx)
+    {
+        auto heroes = ctx.AliveOf();
+
+        for(Unit* hero : heroes)
+        {
+            //全体打20
+            hero-> unit::TakeDamage(20);
+
+            if(!hero->Alive()) Die(hero->Id());
+        }
+    }
 
 }  // namespace abyss

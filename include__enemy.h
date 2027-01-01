@@ -90,6 +90,7 @@ class DarkSoul : public Enemy
 {
     public:
     explicit DarkSoul(std::string id);
+    void OnTurn (BattleContext& ctx) override;
 };
 
 
