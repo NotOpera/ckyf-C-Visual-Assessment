@@ -160,14 +160,21 @@ static bool RunBattle(ArmyManager& army)
 void RunAllStages()
 {
     ArmyManager army;
+
     
+
+    //stage1
     StageMark(1 ,"腐化前哨");
     
     CreateHeroes(army);
     
     CreateStage1(army); 
 
-
+    if(!RunBattle(army))
+    {
+        cout<<"LOSE\n";
+        return;
+    }
 
     
 }
