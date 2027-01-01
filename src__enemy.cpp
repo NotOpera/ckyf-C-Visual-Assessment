@@ -97,7 +97,38 @@ namespace abyss {
 
     int Dragen::Power() const
     {
-        return 
+        return power_;
+    }
+
+    void Dragen::StartRound(BattleContext& ctx)
+    {
+        ++dragen_round;
+
+        if((drgen_round-1)%4 == 0 ) return;
+
+        int vary = ( (dragen_round - 1 ) / 4 ) % 3;
+
+        switch(vary)
+        {
+            //霜之哀伤
+            case 0:
+            power_ = 22;
+            resist_ = 0.5;
+            break;
+
+            //传火啦
+            case 1:
+            power_ = 48;
+            resist_ = 0.0;
+            break;
+
+            //钟离假死(岩)
+            case 2:
+            power_ = 32;
+            resist_ = 0.1;
+            break;
+        }
+
     }
 
 }  // namespace abyss
