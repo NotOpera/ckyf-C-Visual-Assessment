@@ -6,6 +6,11 @@
 
 namespace abyss {
 
+void Cleanse(const std::string& id)
+{
+    petrify_man.erase(id);
+}
+
 static void AttackPerformer
 (const Unit& good_hunter , Unit& beast)
 {
@@ -82,14 +87,30 @@ void HeroTurn( ArmyManager& ashens , BattleField& shrine)
         {
             if( !hero->Alive() || shrine.IsPetrified( hero->Id() ) ) continue;
 
+            
             if (hero -> Id() == "cleric" )
             {
-
-                
-                    hero->OnTurn(shrine);
+                //解除石化逻辑
+                auto target = std::find_if
+                (
+                    ash_alive.begin() , ash_alive.end() , 
+                    [&shrine] (const Unit* unit)
+                    {
+                        retrun shrine.IsPetrifield(unit->Id());
+                    }
+                );
+                if( target != ash_alive.end() )
+                {
+                    shrine.Cleanse( (*target)->Id() );
                     continue;
+                }
+
                 
 
+                //治疗逻辑
+                hero->OnTurn(shrine);
+                continue;
+                
             }
             auto hollow_alive = ashens.AliveOf(false);
 
@@ -124,10 +145,6 @@ void EnemyTurn( ArmyManager& beast ,BattleField& yharanm)
      }
 }
 
-void Cleanse(const std::string& id)
-{
-    petrify_man.erase(id);
-}
 
 //负责循环(true为Hero,false为Enemy)
 static bool RunBattle(ArmyManager& army)
