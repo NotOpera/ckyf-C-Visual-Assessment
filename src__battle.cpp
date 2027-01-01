@@ -29,6 +29,7 @@ static void AttackPerformer
 class BattleField : public BattleContext
 {
     private:
+    bool blessing = false;
     ArmyManager& army_;
     std::unordered_map< std::string , int > petrify_man;
 
