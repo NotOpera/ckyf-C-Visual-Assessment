@@ -3,6 +3,7 @@
 #include "enemy.h"
 #include "report.h"
 #include <unordered_map>
+#include <algorithm>
 
 namespace abyss {
 
