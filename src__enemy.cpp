@@ -105,7 +105,7 @@ namespace abyss {
     {
         ++dragen_round;
 
-        if((dragen_round-1)%4 == 0 ) return;
+        if((dragen_round-1)%4 != 0 ) return;
 
         int vary = ( (dragen_round - 1 ) / 4 ) % 3;
 
