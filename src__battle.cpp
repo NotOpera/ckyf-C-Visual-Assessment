@@ -36,6 +36,16 @@ class BattleField : public BattleContext
 
     public:
 
+    void Bless()
+    {
+        blessing = true;
+    }
+
+    bool IsBlessed() const
+    {
+        return blessing;
+    }
+
     explicit BattleField(ArmyManager& army) : army_(army){} 
 
     std::vector<Unit*> AliveOf(bool hero_side) override
