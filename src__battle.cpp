@@ -189,7 +189,7 @@ static bool RunBattle(ArmyManager& army)
 
     while(army.HasAlive(true) && army.HasAlive(false))
     {
-
+        shrine.BlessHeal();
         for(Unit* enemy : army.AliveOf(false))
         {
             if(auto dragen = dynamic_cast<Dragen*>(enemy)) dragen->StartRound(shrine);
@@ -264,6 +264,7 @@ void RunAllStages()
     }
 
     //stage3
+
     
 }
 
