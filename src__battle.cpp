@@ -172,7 +172,7 @@ void RunAllStages()
 
     if(!RunBattle(army))
     {
-        cout<<"LOSE\n";
+        std::cout<<"LOSE\n";
         return;
     }
 
