@@ -149,7 +149,7 @@ static bool RunBattle(ArmyManager& army)
 
         shrine.Petrify_Timer();
 
-        shrine.RemoveDead();
+        army.RemoveDead();
 
     }
 
