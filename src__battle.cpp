@@ -176,7 +176,7 @@ void RunAllStages()
     }
 
     army.Clear();
-    
+
     //stage2
     StageMark(2 , "深渊召唤" );
 
@@ -189,6 +189,10 @@ void RunAllStages()
         std::cout<<"LOSE\n";
         return;
     }
+
+    army.Clear();
+
+    //stage3
     
 }
 
