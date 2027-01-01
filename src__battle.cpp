@@ -46,6 +46,18 @@ class BattleField : public BattleContext
         return blessing;
     }
 
+    void BlessHeal()
+    {
+        if ( !blessing ) return ;
+
+        auto heroes = army_.AliveOf(true);
+
+        for(auto& member : heroes)
+        {
+            member->Heal(12);
+        }
+    }
+
     explicit BattleField(ArmyManager& army) : army_(army){} 
 
     std::vector<Unit*> AliveOf(bool hero_side) override
