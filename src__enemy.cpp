@@ -36,4 +36,31 @@ namespace abyss {
 
     Mage::Mage(std::string id) : Enemy(std::move(id) ,"深渊法师" , 130 , 15 , 0.0 ){}
 
+        void Mage::OnTurn(BattleContext& ctx) 
+    {
+        auto alives = ctx.AliveOf(true);
+
+        auto it = std::min_element
+        (
+            alives.begin() , alives.end() ,
+            [](const Unit* const a,const Unit* const b)
+            {
+                return 
+                  (  a->Hp() )
+                               <
+                  (  b->Hp() );
+            }
+
+        );
+
+        if (it != alives.end())
+        {
+            Unit *healen_one = *it;
+            if(healen_one->Hp() < healen_one->MaxHp())
+            {
+                healen_one->Heal(14);
+            }
+        }
+    }
+
 }  // namespace abyss
