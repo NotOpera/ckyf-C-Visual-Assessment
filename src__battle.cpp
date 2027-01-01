@@ -23,12 +23,32 @@ class BattleField : public BattleContext
     private:
     ArmyManager& army_;
 
+
+
     public:
+
     explicit BattleField(ArmyManaher& army) : army_(army){} 
+
     std::vector<Unit*> AliveOf(bool hero_side) override
     {
         return army_.AliveOf(hero_side);
     }
+
+    void SpawnEnemyUnit( std::shared_ptr<Unit> unit) override
+    {
+        if(!unit) return ;
+
+        unit->Announce();
+
+        army_.Add(std::move(unit));
+    }
+
+    void SpawnEnemy(const std::string& id , const std::string& name ,int hp,int atk) override
+    {
+        auto enemy = std::make_shared<Enemy>( id , name , hp , atk , 0.0 );
+        SpawnEnemyUnit(std::move(enemy));
+    }
+    
 }
 
 // 在这里实现三关的主循环
