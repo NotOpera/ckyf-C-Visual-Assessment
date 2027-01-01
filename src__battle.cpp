@@ -7,10 +7,6 @@
 
 namespace abyss {
 
-void Cleanse(const std::string& id)
-{
-    petrify_man.erase(id);
-}
 
 static void AttackPerformer
 (const Unit& good_hunter , Unit& beast)
@@ -35,6 +31,12 @@ class BattleField : public BattleContext
 
 
     public:
+
+    void Cleanse(const std::string& id)
+    {
+    petrify_man.erase(id);
+    }
+
 
     void Bless()
     {
@@ -120,7 +122,7 @@ void HeroTurn( ArmyManager& ashens , BattleField& shrine , bool bless_quality)
                     ash_alive.begin() , ash_alive.end() , 
                     [&shrine] (const Unit* unit)
                     {
-                        retrun shrine.IsPetrifield(unit->Id());
+                        return shrine.IsPetrifield(unit->Id());
                     }
                 );
                 if( target != ash_alive.end() )
@@ -144,7 +146,7 @@ void HeroTurn( ArmyManager& ashens , BattleField& shrine , bool bless_quality)
 
             Unit* target = hollow_alive.front();
 
-            if(auto dragon = dynamic_cast<Dragen*>(target))
+            if(auto dragon = dynamic_cast<Dragon*>(target))
             {
                 dragen->SummonSoul(shrine);
 
