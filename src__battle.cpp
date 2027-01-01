@@ -122,7 +122,7 @@ void HeroTurn( ArmyManager& ashens , BattleField& shrine , bool bless_quality)
                     ash_alive.begin() , ash_alive.end() , 
                     [&shrine] (const Unit* unit)
                     {
-                        return shrine.IsPetrifield(unit->Id());
+                        return shrine.IsPetrified(unit->Id());
                     }
                 );
                 if( target != ash_alive.end() )
@@ -146,7 +146,7 @@ void HeroTurn( ArmyManager& ashens , BattleField& shrine , bool bless_quality)
 
             Unit* target = hollow_alive.front();
 
-            if(auto dragon = dynamic_cast<Dragon*>(target))
+            if(auto dragen = dynamic_cast<Dragen*>(target))
             {
                 dragen->SummonSoul(shrine);
 
