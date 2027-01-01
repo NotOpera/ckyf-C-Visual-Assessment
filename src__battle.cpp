@@ -134,8 +134,27 @@ void EnemyTurn( ArmyManager& beast ,BattleField& yharanm)
      }
 }
 
-//负责循环
-static bool RunBattle()
+//负责循环(true为Hero,false为Enemy)
+static bool RunBattle(ArmyManager& army)
+{
+    BattleField shrine(army);
+
+    while(army.HasAlive(true) && army.HasAlive(false))
+    {
+
+        HeroTurn( army , shrine );
+
+        if(army.HasAlive(false)) EnemyTurn( army , shrine );
+
+        shrine.Petrify_Timer();
+
+        shrine.RemoveDead();
+
+    }
+
+
+    return army.HasAlive(true);
+}
 
 // 在这里实现三关的主循环
 void RunAllStages()
