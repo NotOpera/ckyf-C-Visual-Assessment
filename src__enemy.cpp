@@ -93,4 +93,6 @@ namespace abyss {
         }
     }
 
+    Dragen::Dragen(std::id) : Enemy( std::move(id) , "深渊巨龙" , 360 , 32 , 0.0 ){}
+
 }  // namespace abyss
