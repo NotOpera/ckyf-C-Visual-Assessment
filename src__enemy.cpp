@@ -94,7 +94,7 @@ namespace abyss {
         }
     }
 
-    Dragen::Dragen(std::id) : Enemy( std::move(id) , "深渊巨龙" , 360 , 32 , 0.0 ){}
+    Dragen::Dragen(std::string id) : Enemy( std::move(id) , "深渊巨龙" , 360 , 32 , 0.0 ){}
 
     int Dragen::Power() const
     {
@@ -105,7 +105,7 @@ namespace abyss {
     {
         ++dragen_round;
 
-        if((drgen_round-1)%4 == 0 ) return;
+        if((dragen_round-1)%4 == 0 ) return;
 
         int vary = ( (dragen_round - 1 ) / 4 ) % 3;
 
@@ -134,7 +134,7 @@ namespace abyss {
         
         auto target = std::max_element
         (
-            killer_alives.begin() , killer_alives.end , 
+            killer_alives.begin() , killer_alives.end() , 
             [](const Unit* a, const Unit* b)
             {
                 return a->Hp() < b->Hp();
@@ -142,7 +142,7 @@ namespace abyss {
         );
         if (target != killer_alives.end())
         {
-            ctx.Perify( (*target)->Id() , 2);
+            ctx.Petrify( (*target)->Id() , 2);
         }
         
 
@@ -164,19 +164,19 @@ namespace abyss {
         ctx.SpawnEnemyUnit(std::move(soul));
     }
 
-    bool HasSummonSoul() const
+    bool Dragen::HasSummonSoul() const
     {
         return darksoul;
     }
 
     void DarkSoul::OnTurn(BattleContext& ctx)
     {
-        auto heroes = ctx.AliveOf();
+        auto heroes = ctx.AliveOf(true);
 
         for(Unit* hero : heroes)
         {
             //全体打20
-            hero-> unit::TakeDamage(20);
+            hero-> Unit::TakeDamage(20);
 
             if(!hero->Alive()) Die(hero->Id());
         }
