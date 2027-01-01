@@ -18,6 +18,19 @@ static void AttakPerformer
 
 } 
 
+class BattleField : public BattleContext
+{
+    private:
+    ArmyManager& army_;
+
+    public:
+    explicit BattleField(ArmyManaher& army) : army_(army){} 
+    std::vector<Unit*> AliveOf(bool hero_side) override
+    {
+        return army_.AliveOf(hero_side);
+    }
+}
+
 // 在这里实现三关的主循环
 void RunAllStages()
 {
@@ -29,8 +42,15 @@ void RunAllStages()
     
     CreateStage1(army); 
 
+    Unit* warrior = army.Find("warrior");
+    Unit* goblin = army.Find("gob1");
 
-    
+    if(goblin && warrior)  
+    {
+    AttakPerformer( *warrior , *goblin );
+    AttakPerformer( *warrior , *goblin );
+    AttakPerformer( *warrior , *goblin );
+    }
     
 }
 
