@@ -150,4 +150,17 @@ namespace abyss {
     DarkSoul::DarkSoul(std::string id) : Enemy(std::move(id) , "灵魂" , 90 , 28 , 0.3 )
     {}
 
+    void Dragen::SummonSoul(BattleContext& ctx)
+    {
+        if(darksoul || !Alive() || Hp()>90 ) return;
+
+        darksoul = true;
+
+        Heal( MaxHp() - Hp() );
+
+        auto soul = std::make_shared<DarkSoul>("soul");
+
+        ctx.SpawnEnemyUnit(std::move(soul));
+    }
+
 }  // namespace abyss
