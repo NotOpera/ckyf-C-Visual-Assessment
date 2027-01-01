@@ -102,7 +102,7 @@ class BattleField : public BattleContext
 };
 
 //Hero出击
-void HeroTurn( ArmyManager& ashens , BattleField& shrine)
+void HeroTurn( ArmyManager& ashens , BattleField& shrine , bool bless_quality)
 {
         auto ash_alive = ashens.AliveOf(true);
         
@@ -144,7 +144,7 @@ void HeroTurn( ArmyManager& ashens , BattleField& shrine)
 
             Unit* target = hollow_alive.front();
 
-            if(auto dragon dynamic_cast<Dragen*>(target))
+            if(auto dragon = dynamic_cast<Dragen*>(target))
             {
                 dragen->SummonSoul(shrine);
             }
@@ -194,7 +194,7 @@ static bool RunBattle(ArmyManager& army , bool bless_quality = false )
         for(Unit* enemy : army.AliveOf(false))
         {
             if(auto dragen = dynamic_cast<Dragen*>(enemy)) dragen->StartRound(shrine);
-        }//判断是否可以变
+        }                                                                           //判断是否可以变
 
         HeroTurn( army , shrine );                                                  //英雄行动亘古不变
 
