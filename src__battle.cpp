@@ -147,6 +147,8 @@ void HeroTurn( ArmyManager& ashens , BattleField& shrine , bool bless_quality)
             if(auto dragon = dynamic_cast<Dragen*>(target))
             {
                 dragen->SummonSoul(shrine);
+
+                if(bless_quality && dragen->HasSummoned() && !shrine.IsBlessed()) shrine.Bless();
             }
         }
 }
@@ -196,7 +198,7 @@ static bool RunBattle(ArmyManager& army , bool bless_quality = false )
             if(auto dragen = dynamic_cast<Dragen*>(enemy)) dragen->StartRound(shrine);
         }                                                                           //判断是否可以变
 
-        HeroTurn( army , shrine );                                                  //英雄行动亘古不变
+        HeroTurn( army , shrine ,bless_quality );                                                  //英雄行动亘古不变
 
         if(army.HasAlive(false)) EnemyTurn( army , shrine );                        //敌人回合亘古不变
 
@@ -259,15 +261,25 @@ void RunAllStages()
 
     CreateHeroes(army);
 
-    if(!RunBattle(army))
+    if(!RunBattle(army,false))
     {
         std::cout<<"LOSE\n";
         return;
     }
 
     //stage3
+    StageMark(3,"深渊巨龙");
 
-    
+    CreateStage3(army);
+
+    if(!RunBattle(army,true))
+    {
+        std::cout<<"LOSE\n";
+        return;
+    }
+
+    std::cout<<"WIN\n";
+    return;
 }
 
 }  // namespace abyss
