@@ -1,5 +1,6 @@
 #include "battle.h"
 #include "stages.h"
+#include "enemy.h"
 #include "report.h"
 #include <unordered_map>
 
