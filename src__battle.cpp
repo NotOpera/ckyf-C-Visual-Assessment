@@ -71,6 +71,7 @@ class BattleField : public BattleContext
     }
 };
 
+//Hero出击
 void HeroTurn( ArmyManager& ashens , BattleField& shrine)
 {
         auto ash_alive = ashens.AliveOf(true);
@@ -84,9 +85,57 @@ void HeroTurn( ArmyManager& ashens , BattleField& shrine)
 
             if(hollow_alive.empty()) break;
 
+            if (hero -> Id() == "cleric" )
+            {
+
+                bool hurted = std::any_of
+                (
+                    ash_alive.begin() , ash_alive.end() ,
+                    [](const Unit* unit)
+                    {
+                        return unit->Alive() && (unit->Hp() < unit-> MaxHp());
+                    }
+                );
+
+                if( hurted )
+                {
+                    hero->OnTurn(shrine);
+                    continue;
+                }
+
+            }
+
             AttackPerformer(*hero , *hollow_alive.front() );
         }
 }
+
+
+//Enemy出击
+void EnemyTurn( ArmyManager& beast ,BattleField& yharanm)
+{
+     auto beast_alive = beast.AliveOf(false);
+
+     for(auto enemy : beast_alive)
+     {
+        if( !enemy->Alive() ) continue;
+
+        auto target = beast.Find("shield");
+
+        if(target && target->Alive())
+        {
+            AttackPerformer( *enemy , *target);
+            continue;
+        }
+        auto hunter = beast.AliveOf(true);
+
+        if(hunter.empty()) break;
+
+        AttackPerformer (*enemy , *hunter.front() );
+     }
+}
+
+//负责循环
+static bool RunBattle()
 
 // 在这里实现三关的主循环
 void RunAllStages()
@@ -98,6 +147,8 @@ void RunAllStages()
     CreateHeroes(army);
     
     CreateStage1(army); 
+
+
 
     
 }
