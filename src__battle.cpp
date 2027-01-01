@@ -82,10 +82,6 @@ void HeroTurn( ArmyManager& ashens , BattleField& shrine)
         {
             if( !hero->Alive() || shrine.IsPetrified( hero->Id() ) ) continue;
 
-            auto hollow_alive = ashens.AliveOf(false);
-
-            if(hollow_alive.empty()) break;
-
             if (hero -> Id() == "cleric" )
             {
 
@@ -95,6 +91,9 @@ void HeroTurn( ArmyManager& ashens , BattleField& shrine)
                 
 
             }
+            auto hollow_alive = ashens.AliveOf(false);
+
+            if(hollow_alive.empty()) break;
 
             AttackPerformer(*hero , *hollow_alive.front() );
         }
